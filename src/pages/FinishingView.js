@@ -139,9 +139,9 @@ function StatusBadge({ status }) {
 
 function PaymentStatusBadge({ status }) {
   const cfg = {
-    Pending:  { bg: '#fef3c7', color: '#d29922' },
+    Pending:  { bg: '#fef3c7', color: '#9a6700' },
     Verified: { bg: '#dbeafe', color: '#4a7cc9' },
-    Paid:     { bg: '#dcfce7', color: '#3fb950' },
+    Paid:     { bg: '#dcfce7', color: '#1a7f37' },
   };
   const s = cfg[status] || cfg.Pending;
   return (
@@ -852,8 +852,8 @@ function FinishingView({ user, onLogout }) {
 
         {/* Tab bar */}
         <div style={{
-          display: 'flex', background: '#161b22', borderRadius: '12px 12px 0 0',
-          borderBottom: '1px solid #30363d', marginBottom: '2px', padding: '0 8px',
+          display: 'flex', background: '#ffffff', borderRadius: '12px 12px 0 0',
+          borderBottom: '1px solid #d0d7de', marginBottom: '2px', padding: '0 8px',
           flexWrap: 'wrap',
         }}>
           <button style={tabStyle('receive')}   onClick={() => setActiveTab('receive')}>Receive Pieces</button>
@@ -868,7 +868,7 @@ function FinishingView({ user, onLogout }) {
           <>
             <div className="card" style={{ borderRadius: '0 0 12px 12px', marginTop: 0 }}>
               <h3>Receive Pieces</h3>
-              <p style={{ color: '#8b949e', fontSize: '13px', marginBottom: '20px', marginTop: '-8px' }}>
+              <p style={{ color: '#59636e', fontSize: '13px', marginBottom: '20px', marginTop: '-8px' }}>
                 Log pieces received from QC to start finishing work.
               </p>
 
@@ -984,7 +984,7 @@ function FinishingView({ user, onLogout }) {
               {intakeLoading ? (
                 <div className="loading"><div className="spinner" />Loading...</div>
               ) : intakeLogs.length === 0 ? (
-                <p style={{ color: '#8b949e', textAlign: 'center', padding: '24px' }}>No pieces received yet.</p>
+                <p style={{ color: '#59636e', textAlign: 'center', padding: '24px' }}>No pieces received yet.</p>
               ) : (
                 <div className="table-container">
                   <table>
@@ -1022,7 +1022,7 @@ function FinishingView({ user, onLogout }) {
         {activeTab === 'allocate' && (
           <>
             {/* Sub-tab bar */}
-            <div style={{ display: 'flex', gap: '0', borderBottom: '1px solid #30363d', background: '#161b22', borderRadius: '0 0 0 0', padding: '0 8px' }}>
+            <div style={{ display: 'flex', gap: '0', borderBottom: '1px solid #d0d7de', background: '#ffffff', borderRadius: '0 0 0 0', padding: '0 8px' }}>
               <button style={subTabStyle('new', allocTab)}     onClick={() => setAllocTab('new')}>New Allocation</button>
               <button style={subTabStyle('tracker', allocTab)} onClick={() => setAllocTab('tracker')}>Live Tracker</button>
             </div>
@@ -1155,12 +1155,12 @@ function FinishingView({ user, onLogout }) {
                       placeholder="Search by PO or worker name..."
                       value={allocSearch}
                       onChange={e => setAllocSearch(e.target.value)}
-                      style={{ flex: '1', minWidth: '200px', padding: '10px 14px', border: '1px solid #30363d', borderRadius: '8px', fontSize: '14px' }}
+                      style={{ flex: '1', minWidth: '200px', padding: '10px 14px', border: '1px solid #d0d7de', borderRadius: '8px', fontSize: '14px' }}
                     />
                     <select
                       value={allocStatusFilter}
                       onChange={e => setAllocStatusFilter(e.target.value)}
-                      style={{ padding: '10px 14px', border: '1px solid #30363d', borderRadius: '8px', fontSize: '14px' }}
+                      style={{ padding: '10px 14px', border: '1px solid #d0d7de', borderRadius: '8px', fontSize: '14px' }}
                     >
                       <option>All</option>
                       <option>In Progress</option>
@@ -1206,7 +1206,7 @@ function FinishingView({ user, onLogout }) {
                         <tbody>
                           {filteredAlloc.length === 0 ? (
                             <tr>
-                              <td colSpan={12} style={{ textAlign: 'center', color: '#8b949e', padding: '32px' }}>
+                              <td colSpan={12} style={{ textAlign: 'center', color: '#59636e', padding: '32px' }}>
                                 No allocations found.
                               </td>
                             </tr>
@@ -1289,7 +1289,7 @@ function FinishingView({ user, onLogout }) {
         {/* ── Tab 3: Payment Log ────────────────────────────────────────────── */}
         {activeTab === 'paylog' && (
           <>
-            <div style={{ display: 'flex', gap: '0', marginBottom: '24px', borderBottom: '1px solid #30363d' }}>
+            <div style={{ display: 'flex', gap: '0', marginBottom: '24px', borderBottom: '1px solid #d0d7de' }}>
               <button style={subTabStyle('log',       plSubTab)} onClick={() => setPlSubTab('log')}>Log Entry</button>
               <button style={subTabStyle('entries',   plSubTab)} onClick={() => setPlSubTab('entries')}>My Entries</button>
               <button style={subTabStyle('dashboard', plSubTab)} onClick={() => setPlSubTab('dashboard')}>Stitcher Dashboard</button>
@@ -1299,7 +1299,7 @@ function FinishingView({ user, onLogout }) {
             {plSubTab === 'log' && (
               <>
                 {/* Single / Bulk toggle */}
-                <div style={{ display: 'flex', gap: '0', marginBottom: '16px', borderBottom: '1px solid #30363d' }}>
+                <div style={{ display: 'flex', gap: '0', marginBottom: '16px', borderBottom: '1px solid #d0d7de' }}>
                   {[{ key: 'single', label: 'Single Entry' }, { key: 'bulk', label: 'Bulk Entry' }].map(m => (
                     <button
                       key={m.key}
@@ -1370,9 +1370,9 @@ function FinishingView({ user, onLogout }) {
                           </div>
 
                           <div className="form-group" style={{ gridColumn: '1 / -1' }}>
-                            <label>Operations * <span style={{ fontWeight: '400', color: '#8b949e', fontSize: '12px' }}>(select all that apply)</span></label>
+                            <label>Operations * <span style={{ fontWeight: '400', color: '#59636e', fontSize: '12px' }}>(select all that apply)</span></label>
                             {!plForm.department ? (
-                              <p style={{ color: '#8b949e', fontStyle: 'italic', fontSize: '13px', margin: '8px 0 0' }}>Select a department first</p>
+                              <p style={{ color: '#59636e', fontStyle: 'italic', fontSize: '13px', margin: '8px 0 0' }}>Select a department first</p>
                             ) : (
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '8px' }}>
                                 {(FL_OPERATION_OPTIONS[plForm.department] || []).map(op => {
@@ -1388,7 +1388,7 @@ function FinishingView({ user, onLogout }) {
                                         border: isChecked ? '2px solid #0f3460' : '2px solid #e8e8e8',
                                         background: isChecked ? '#f0f4ff' : '#fafafa',
                                         fontWeight: isChecked ? '700' : '400',
-                                        fontSize: '14px', color: '#e6edf3',
+                                        fontSize: '14px', color: '#1f2328',
                                         transition: 'all 0.15s', userSelect: 'none',
                                       }}
                                     >
@@ -1396,15 +1396,15 @@ function FinishingView({ user, onLogout }) {
                                         type="checkbox"
                                         checked={isChecked}
                                         onChange={() => plToggleOp(op)}
-                                        style={{ accentcolor: '#e6edf3', width: '15px', height: '15px' }}
+                                        style={{ accentcolor: '#1f2328', width: '15px', height: '15px' }}
                                       />
                                       {op}
                                       {rate !== null && plPoRateData && (
-                                        <span style={{ fontSize: '12px', color: '#8b949e', fontWeight: '400' }}>
+                                        <span style={{ fontSize: '12px', color: '#59636e', fontWeight: '400' }}>
                                           &nbsp;@ PKR {rate.toLocaleString()}
                                         </span>
                                       )}
-                                      {plRateLoading && <span style={{ fontSize: '11px', color: '#8b949e' }}>…</span>}
+                                      {plRateLoading && <span style={{ fontSize: '11px', color: '#59636e' }}>…</span>}
                                     </label>
                                   );
                                 })}
@@ -1425,7 +1425,7 @@ function FinishingView({ user, onLogout }) {
                               required
                               placeholder="Pieces"
                             />
-                            <small style={{ color: '#8b949e' }}>Each selected operation needs its own accepted return for this worker. Claim accepted pieces minus earlier claims; receiving or allocating pieces alone is not payable.</small>
+                            <small style={{ color: '#59636e' }}>Each selected operation needs its own accepted return for this worker. Claim accepted pieces minus earlier claims; receiving or allocating pieces alone is not payable.</small>
                           </div>
 
                           <div style={{ gridColumn: '1 / -1' }}>
@@ -1434,15 +1434,15 @@ function FinishingView({ user, onLogout }) {
 
                           {/* Per-op breakdown + combined total */}
                           {plSelectedOps.length > 0 && plPoRateData && plForm.qty_claimed && (
-                            <div style={{ gridColumn: '1 / -1', background: '#161b22', border: '1px solid #30363d', borderRadius: '8px', padding: '14px 16px' }}>
-                              <p style={{ fontWeight: '700', fontSize: '12px', color: '#e6edf3', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: '10px' }}>Breakdown</p>
+                            <div style={{ gridColumn: '1 / -1', background: '#ffffff', border: '1px solid #d0d7de', borderRadius: '8px', padding: '14px 16px' }}>
+                              <p style={{ fontWeight: '700', fontSize: '12px', color: '#1f2328', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: '10px' }}>Breakdown</p>
                               {plOpRates.map(({ op, rate, amount }) => (
-                                <div key={op} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', marginBottom: '6px', color: '#e6edf3' }}>
+                                <div key={op} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px', marginBottom: '6px', color: '#1f2328' }}>
                                   <span>{op} — {plForm.qty_claimed} pcs × PKR {rate.toLocaleString()}</span>
                                   <span style={{ fontWeight: '600' }}>PKR {amount.toLocaleString()}</span>
                                 </div>
                               ))}
-                              <div style={{ borderTop: '1px solid #30363d', marginTop: '8px', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontWeight: '700', fontSize: '15px', color: '#e6edf3' }}>
+                              <div style={{ borderTop: '1px solid #d0d7de', marginTop: '8px', paddingTop: '8px', display: 'flex', justifyContent: 'space-between', fontWeight: '700', fontSize: '15px', color: '#1f2328' }}>
                                 <span>Combined Total</span>
                                 <span>PKR {plCombinedTotal.toLocaleString()}</span>
                               </div>
@@ -1451,7 +1451,7 @@ function FinishingView({ user, onLogout }) {
 
                           {plRateError && (
                             <div style={{ gridColumn: '1 / -1' }}>
-                              <p style={{ color: '#f85149', fontWeight: '600', fontSize: '13px' }}>⚠ No approved CMT rate found for this PO. Cannot log entries.</p>
+                              <p style={{ color: '#cf222e', fontWeight: '600', fontSize: '13px' }}>⚠ No approved CMT rate found for this PO. Cannot log entries.</p>
                             </div>
                           )}
 
@@ -1488,7 +1488,7 @@ function FinishingView({ user, onLogout }) {
                                 : 'Submit Entry'}
                           </button>
                           {plCombinedTotal > 0 && (
-                            <span style={{ fontSize: '15px', fontWeight: '700', color: '#e6edf3' }}>
+                            <span style={{ fontSize: '15px', fontWeight: '700', color: '#1f2328' }}>
                               Total: PKR {plCombinedTotal.toLocaleString()}
                             </span>
                           )}
@@ -1551,7 +1551,7 @@ function FinishingView({ user, onLogout }) {
                             </thead>
                             <tbody>
                               {bulkRows.map((row, i) => (
-                                <tr key={i} style={row.alreadyLogged ? { background: '#2d2208' } : {}}>
+                                <tr key={i} style={row.alreadyLogged ? { background: '#fff8c5' } : {}}>
                                   <td>{row.po_number}</td>
                                   <td style={{ textTransform: 'capitalize' }}>{row.component}</td>
                                   <td>
@@ -1559,7 +1559,7 @@ function FinishingView({ user, onLogout }) {
                                       value={row.department}
                                       disabled
                                       onChange={e => bulkHandleRowChange(i, 'department', e.target.value)}
-                                      style={{ padding: '4px 8px', fontSize: '13px', border: '1px solid #30363d', borderRadius: '6px', minWidth: '160px' }}
+                                      style={{ padding: '4px 8px', fontSize: '13px', border: '1px solid #d0d7de', borderRadius: '6px', minWidth: '160px' }}
                                     >
                                       <option value="">Select...</option>
                                       {FL_DEPARTMENTS.map(d => <option key={d} value={d}>{d}</option>)}
@@ -1570,7 +1570,7 @@ function FinishingView({ user, onLogout }) {
                                       value={row.operation}
                                       onChange={e => bulkHandleRowChange(i, 'operation', e.target.value)}
                                       disabled
-                                      style={{ padding: '4px 8px', fontSize: '13px', border: '1px solid #30363d', borderRadius: '6px', minWidth: '120px' }}
+                                      style={{ padding: '4px 8px', fontSize: '13px', border: '1px solid #d0d7de', borderRadius: '6px', minWidth: '120px' }}
                                     >
                                       <option value="">Select...</option>
                                       {(FL_OPERATION_OPTIONS[row.department] || []).map(op => (
@@ -1586,7 +1586,7 @@ function FinishingView({ user, onLogout }) {
                                       onChange={e => bulkHandleRowChange(i, 'qty_claimed', e.target.value)}
                                       min="0"
                                       max={row.claimable}
-                                      style={{ width: '80px', padding: '4px 8px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '13px' }}
+                                      style={{ width: '80px', padding: '4px 8px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '13px' }}
                                     />
                                   </td>
                                   <td style={{ textAlign: 'right' }}>
@@ -1597,11 +1597,11 @@ function FinishingView({ user, onLogout }) {
                                   </td>
                                   <td>
                                     {row.alreadyLogged ? (
-                                      <span style={{ padding: '3px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '700', background: '#2d2208', color: '#d29922' }}>
+                                      <span style={{ padding: '3px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '700', background: '#fff8c5', color: '#9a6700' }}>
                                         Already Logged
                                       </span>
                                     ) : (
-                                      <span style={{ padding: '3px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '700', background: '#0d2818', color: '#3fb950' }}>
+                                      <span style={{ padding: '3px 8px', borderRadius: '12px', fontSize: '11px', fontWeight: '700', background: '#dafbe1', color: '#1a7f37' }}>
                                         Pending
                                       </span>
                                     )}
@@ -1610,7 +1610,7 @@ function FinishingView({ user, onLogout }) {
                               ))}
                             </tbody>
                             <tfoot>
-                              <tr style={{ fontWeight: '700', background: '#1c2d4a' }}>
+                              <tr style={{ fontWeight: '700', background: '#ddf4ff' }}>
                                 <td colSpan={5} style={{ textAlign: 'right' }}>TOTAL</td>
                                 <td style={{ textAlign: 'right' }}>
                                   {bulkRows.reduce((s, r) => s + (Number(r.qty_claimed) || 0), 0).toLocaleString()}
@@ -1660,7 +1660,7 @@ function FinishingView({ user, onLogout }) {
                   {plEntriesLoading ? (
                     <div className="loading"><div className="spinner" />Loading entries...</div>
                   ) : regularEntries.length === 0 ? (
-                    <p style={{ color: '#8b949e', textAlign: 'center', padding: '24px' }}>No in-house entries yet.</p>
+                    <p style={{ color: '#59636e', textAlign: 'center', padding: '24px' }}>No in-house entries yet.</p>
                   ) : (
                     <div className="table-container">
                       <table>
@@ -1705,12 +1705,12 @@ function FinishingView({ user, onLogout }) {
                 {/* Out-of-Factory Payments */}
                 <div className="card">
                   <h3>Out-of-Factory Payments</h3>
-                  <p style={{ color: '#8b949e', fontSize: '13px', marginBottom: '16px', marginTop: '-8px' }}>
+                  <p style={{ color: '#59636e', fontSize: '13px', marginBottom: '16px', marginTop: '-8px' }}>
                     Flexible payment — each entry can be marked paid individually.
                   </p>
 
                   {flexEntries.length === 0 ? (
-                    <p style={{ color: '#8b949e', textAlign: 'center', padding: '24px' }}>No out-of-factory entries yet.</p>
+                    <p style={{ color: '#59636e', textAlign: 'center', padding: '24px' }}>No out-of-factory entries yet.</p>
                   ) : (
                     <div className="table-container">
                       <table>
@@ -1749,7 +1749,7 @@ function FinishingView({ user, onLogout }) {
                                 </td>
                                 <td>{e.payment_date ? String(e.payment_date).slice(0, 10) : '—'}</td>
                                 <td>
-                                  {e.payment_status !== 'Paid' && <span style={{ color: '#8b949e' }}>Accounts verifies and pays</span>}
+                                  {e.payment_status !== 'Paid' && <span style={{ color: '#59636e' }}>Accounts verifies and pays</span>}
                                 </td>
                               </tr>
                             );
@@ -1800,7 +1800,7 @@ function FinishingView({ user, onLogout }) {
 
                 {!sdStitcher ? (
                   <div className="card">
-                    <p style={{ color: '#8b949e', textAlign: 'center', padding: '32px' }}>
+                    <p style={{ color: '#59636e', textAlign: 'center', padding: '32px' }}>
                       Select a finishing worker to view their performance
                     </p>
                   </div>
@@ -1808,18 +1808,18 @@ function FinishingView({ user, onLogout }) {
                   <div className="loading"><div className="spinner" />Loading...</div>
                 ) : sdLoaded && sdEntries.length === 0 ? (
                   <div className="card">
-                    <p style={{ color: '#8b949e', textAlign: 'center', padding: '32px' }}>No entries found for this worker.</p>
+                    <p style={{ color: '#59636e', textAlign: 'center', padding: '32px' }}>No entries found for this worker.</p>
                   </div>
                 ) : sdLoaded && sdEntries.length > 0 ? (
                   <>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
                       {[
-                        { label: 'Total POs',      value: new Set(sdEntries.map(e => e.po_number)).size,                                       color: '#e6edf3' },
-                        { label: 'Total Pieces',   value: sdEntries.reduce((s, e) => s + Number(e.qty_claimed || 0), 0).toLocaleString(),      color: '#e6edf3' },
-                        { label: 'Total Earnings', value: `PKR ${sdEntries.reduce((s, e) => s + Number(e.amount || 0), 0).toLocaleString()}`,  color: '#3fb950' },
+                        { label: 'Total POs',      value: new Set(sdEntries.map(e => e.po_number)).size,                                       color: '#1f2328' },
+                        { label: 'Total Pieces',   value: sdEntries.reduce((s, e) => s + Number(e.qty_claimed || 0), 0).toLocaleString(),      color: '#1f2328' },
+                        { label: 'Total Earnings', value: `PKR ${sdEntries.reduce((s, e) => s + Number(e.amount || 0), 0).toLocaleString()}`,  color: '#1a7f37' },
                       ].map(c => (
                         <div key={c.label} className="card" style={{ marginBottom: 0, textAlign: 'center' }}>
-                          <p style={{ fontSize: '12px', color: '#8b949e', fontWeight: '600', textTransform: 'uppercase', marginBottom: '8px' }}>{c.label}</p>
+                          <p style={{ fontSize: '12px', color: '#59636e', fontWeight: '600', textTransform: 'uppercase', marginBottom: '8px' }}>{c.label}</p>
                           <p style={{ fontSize: '26px', fontWeight: '700', color: c.color }}>{c.value}</p>
                         </div>
                       ))}
@@ -1830,7 +1830,7 @@ function FinishingView({ user, onLogout }) {
                         <h3 style={{ margin: 0, borderBottom: 'none', padding: 0 }}>
                           Breakdown — {sdStitcher}
                           {(sdDateFrom || sdDateTo) && (
-                            <span style={{ fontSize: '13px', fontWeight: '400', color: '#8b949e', marginLeft: '8px' }}>
+                            <span style={{ fontSize: '13px', fontWeight: '400', color: '#59636e', marginLeft: '8px' }}>
                               {sdDateFrom || 'All'} to {sdDateTo || 'Now'}
                             </span>
                           )}
@@ -1839,7 +1839,7 @@ function FinishingView({ user, onLogout }) {
                           <button
                             className="btn btn-small"
                             onClick={sdHandleExport}
-                            style={{ width: 'auto', background: '#3fb950', color: 'white' }}
+                            style={{ width: 'auto', background: '#1a7f37', color: 'white' }}
                           >
                             ↓ Excel
                           </button>
@@ -1888,7 +1888,7 @@ function FinishingView({ user, onLogout }) {
                                 </tr>
                               );
                             })}
-                            <tr style={{ fontWeight: '700', background: '#1c2d4a' }}>
+                            <tr style={{ fontWeight: '700', background: '#ddf4ff' }}>
                               <td colSpan={8} style={{ textAlign: 'right' }}>TOTAL</td>
                               <td>{sdEntries.reduce((s, e) => s + Number(e.qty_claimed || 0), 0).toLocaleString()}</td>
                               <td>—</td>
@@ -1943,7 +1943,7 @@ function FinishingView({ user, onLogout }) {
 
             {!sdStitcher ? (
               <div className="card">
-                <p style={{ color: '#8b949e', textAlign: 'center', padding: '32px' }}>
+                <p style={{ color: '#59636e', textAlign: 'center', padding: '32px' }}>
                   Select a finishing worker to view their performance
                 </p>
               </div>
@@ -1951,18 +1951,18 @@ function FinishingView({ user, onLogout }) {
               <div className="loading"><div className="spinner" />Loading...</div>
             ) : sdLoaded && sdEntries.length === 0 ? (
               <div className="card">
-                <p style={{ color: '#8b949e', textAlign: 'center', padding: '32px' }}>No entries found for this worker.</p>
+                <p style={{ color: '#59636e', textAlign: 'center', padding: '32px' }}>No entries found for this worker.</p>
               </div>
             ) : sdLoaded && sdEntries.length > 0 ? (
               <>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px', marginBottom: '24px' }}>
                   {[
-                    { label: 'Total POs',      value: new Set(sdEntries.map(e => e.po_number)).size,                                       color: '#e6edf3' },
-                    { label: 'Total Pieces',   value: sdEntries.reduce((s, e) => s + Number(e.qty_claimed || 0), 0).toLocaleString(),      color: '#e6edf3' },
-                    { label: 'Total Earnings', value: `PKR ${sdEntries.reduce((s, e) => s + Number(e.amount || 0), 0).toLocaleString()}`,  color: '#3fb950' },
+                    { label: 'Total POs',      value: new Set(sdEntries.map(e => e.po_number)).size,                                       color: '#1f2328' },
+                    { label: 'Total Pieces',   value: sdEntries.reduce((s, e) => s + Number(e.qty_claimed || 0), 0).toLocaleString(),      color: '#1f2328' },
+                    { label: 'Total Earnings', value: `PKR ${sdEntries.reduce((s, e) => s + Number(e.amount || 0), 0).toLocaleString()}`,  color: '#1a7f37' },
                   ].map(c => (
                     <div key={c.label} className="card" style={{ marginBottom: 0, textAlign: 'center' }}>
-                      <p style={{ fontSize: '12px', color: '#8b949e', fontWeight: '600', textTransform: 'uppercase', marginBottom: '8px' }}>{c.label}</p>
+                      <p style={{ fontSize: '12px', color: '#59636e', fontWeight: '600', textTransform: 'uppercase', marginBottom: '8px' }}>{c.label}</p>
                       <p style={{ fontSize: '26px', fontWeight: '700', color: c.color }}>{c.value}</p>
                     </div>
                   ))}
@@ -1973,7 +1973,7 @@ function FinishingView({ user, onLogout }) {
                     <h3 style={{ margin: 0, borderBottom: 'none', padding: 0 }}>
                       Breakdown — {sdStitcher}
                       {(sdDateFrom || sdDateTo) && (
-                        <span style={{ fontSize: '13px', fontWeight: '400', color: '#8b949e', marginLeft: '8px' }}>
+                        <span style={{ fontSize: '13px', fontWeight: '400', color: '#59636e', marginLeft: '8px' }}>
                           {sdDateFrom || 'All'} to {sdDateTo || 'Now'}
                         </span>
                       )}
@@ -1982,7 +1982,7 @@ function FinishingView({ user, onLogout }) {
                       <button
                         className="btn btn-small"
                         onClick={sdHandleExport}
-                        style={{ width: 'auto', background: '#3fb950', color: 'white' }}
+                        style={{ width: 'auto', background: '#1a7f37', color: 'white' }}
                       >
                         ↓ Excel
                       </button>
@@ -2031,7 +2031,7 @@ function FinishingView({ user, onLogout }) {
                             </tr>
                           );
                         })}
-                        <tr style={{ fontWeight: '700', background: '#1c2d4a' }}>
+                        <tr style={{ fontWeight: '700', background: '#ddf4ff' }}>
                           <td colSpan={8} style={{ textAlign: 'right' }}>TOTAL</td>
                           <td>{sdEntries.reduce((s, e) => s + Number(e.qty_claimed || 0), 0).toLocaleString()}</td>
                           <td>—</td>
@@ -2112,8 +2112,8 @@ function FinishingView({ user, onLogout }) {
                 {wkMsg && <div className={`alert alert-${wkMsg.type}`}>{wkMsg.text}</div>}
 
                 {/* Add Form */}
-                <div style={{ background: '#161b22', border: '1px solid #30363d', borderRadius: '10px', padding: '20px', marginBottom: '24px' }}>
-                  <p style={{ fontSize: '13px', fontWeight: '700', color: '#e6edf3', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '14px' }}>Add New Finishing Worker</p>
+                <div style={{ background: '#ffffff', border: '1px solid #d0d7de', borderRadius: '10px', padding: '20px', marginBottom: '24px' }}>
+                  <p style={{ fontSize: '13px', fontWeight: '700', color: '#1f2328', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '14px' }}>Add New Finishing Worker</p>
                   <form onSubmit={handleAdd}>
                     <div className="form-grid">
                       <div className="form-group">
@@ -2123,7 +2123,7 @@ function FinishingView({ user, onLogout }) {
                       <div className="form-group">
                         <label>Phone *</label>
                         <input type="text" value={wkForm.phone} onChange={e => { setWkForm(prev => ({ ...prev, phone: fmtPhone(e.target.value) })); if (wkPhoneError) setWkPhoneError(''); }} placeholder="0300-1234567" />
-                        {wkPhoneError && <p style={{ fontSize: '12px', color: '#f85149', marginTop: '4px' }}>{wkPhoneError}</p>}
+                        {wkPhoneError && <p style={{ fontSize: '12px', color: '#cf222e', marginTop: '4px' }}>{wkPhoneError}</p>}
                       </div>
                       <div className="form-group">
                         <label>Specialization</label>
@@ -2150,24 +2150,24 @@ function FinishingView({ user, onLogout }) {
 
                 {/* Worker List */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
-                  <p style={{ fontSize: '13px', fontWeight: '700', color: '#e6edf3', textTransform: 'uppercase', margin: 0 }}>Current Workers ({filtered.length})</p>
+                  <p style={{ fontSize: '13px', fontWeight: '700', color: '#1f2328', textTransform: 'uppercase', margin: 0 }}>Current Workers ({filtered.length})</p>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <input type="text" placeholder="Search..." value={wkSearch} onChange={e => setWkSearch(e.target.value)}
-                      style={{ padding: '7px 12px', border: '1px solid #30363d', borderRadius: '8px', fontSize: '13px', width: '180px' }} />
+                      style={{ padding: '7px 12px', border: '1px solid #d0d7de', borderRadius: '8px', fontSize: '13px', width: '180px' }} />
                     <select value={wkStatusFilter} onChange={e => setWkStatusFilter(e.target.value)}
-                      style={{ padding: '7px 10px', border: '1px solid #30363d', borderRadius: '8px', fontSize: '13px' }}>
+                      style={{ padding: '7px 10px', border: '1px solid #d0d7de', borderRadius: '8px', fontSize: '13px' }}>
                       <option value="Active">Active</option>
                       <option value="Inactive">Inactive</option>
                       <option value="All">All</option>
                     </select>
-                    <button className="btn btn-small" onClick={loadWorkers} style={{ width: 'auto', background: '#161b22', color: '#e6edf3' }}>↻ Refresh</button>
+                    <button className="btn btn-small" onClick={loadWorkers} style={{ width: 'auto', background: '#ffffff', color: '#1f2328' }}>↻ Refresh</button>
                   </div>
                 </div>
 
                 {wkLoading ? (
                   <div className="loading"><div className="spinner"></div>Loading workers...</div>
                 ) : filtered.length === 0 ? (
-                  <p style={{ color: '#8b949e', textAlign: 'center', padding: '20px' }}>
+                  <p style={{ color: '#59636e', textAlign: 'center', padding: '20px' }}>
                     {wkWorkers.length === 0 ? 'No finishing workers found. Add one above.' : 'No results match.'}
                   </p>
                 ) : (
@@ -2185,7 +2185,7 @@ function FinishingView({ user, onLogout }) {
                             <td>{w.worker_type === 'Finishing_OutOfFactory' ? 'Out of Factory' : 'In-House'}</td>
                             <td>{w.specialization || '—'}</td>
                             <td><span className={`badge ${w.status === 'Active' ? 'badge-accepted' : 'badge-rejected'}`}>{w.status}</span></td>
-                            <td><button className="btn btn-small" onClick={() => openEdit(w)} style={{ background: '#2d2208', color: '#d29922', width: 'auto' }}>Edit</button></td>
+                            <td><button className="btn btn-small" onClick={() => openEdit(w)} style={{ background: '#fff8c5', color: '#9a6700', width: 'auto' }}>Edit</button></td>
                           </tr>
                         ))}
                       </tbody>
@@ -2199,8 +2199,8 @@ function FinishingView({ user, onLogout }) {
                 <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) setWkEditModal(null); }}>
                   <div className="modal-card" style={{ maxWidth: '440px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px' }}>
-                      <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#e6edf3' }}>Edit Worker — {wkEditModal.stitcher_code}</h3>
-                      <button onClick={() => setWkEditModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#8b949e', lineHeight: 1, padding: '0 4px' }}>✕</button>
+                      <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#1f2328' }}>Edit Worker — {wkEditModal.stitcher_code}</h3>
+                      <button onClick={() => setWkEditModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#59636e', lineHeight: 1, padding: '0 4px' }}>✕</button>
                     </div>
                     {wkEditErr && <div className="alert alert-error">{wkEditErr}</div>}
                     <div className="form-group">
@@ -2258,33 +2258,33 @@ function FinishingView({ user, onLogout }) {
         >
           <div className="modal-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px' }}>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#e6edf3' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#1f2328' }}>
                 Update — {updateModal.stitcher_name} — <span style={{ textTransform: 'capitalize' }}>{updateModal.component}</span>
               </h3>
               <button
                 onClick={closeModal}
-                style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#8b949e', lineHeight: 1 }}
+                style={{ background: 'none', border: 'none', fontSize: '20px', cursor: 'pointer', color: '#59636e', lineHeight: 1 }}
               >
                 ✕
               </button>
             </div>
 
             <div style={{
-              background: '#1c2129', borderRadius: '8px', padding: '14px 16px',
+              background: '#f6f8fa', borderRadius: '8px', padding: '14px 16px',
               marginBottom: '20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '14px',
             }}>
-              <div><span style={{ color: '#8b949e', fontWeight: '600' }}>PO: </span>{updateModal.po_number}</div>
-              <div><span style={{ color: '#8b949e', fontWeight: '600' }}>Worker: </span>{updateModal.stitcher_name}</div>
+              <div><span style={{ color: '#59636e', fontWeight: '600' }}>PO: </span>{updateModal.po_number}</div>
+              <div><span style={{ color: '#59636e', fontWeight: '600' }}>Worker: </span>{updateModal.stitcher_name}</div>
               <div style={{ textTransform: 'capitalize' }}>
-                <span style={{ color: '#8b949e', fontWeight: '600' }}>Component: </span>{updateModal.component}
+                <span style={{ color: '#59636e', fontWeight: '600' }}>Component: </span>{updateModal.component}
               </div>
-              <div><span style={{ color: '#8b949e', fontWeight: '600' }}>Allocated: </span>{updateModal.qty_allocated}</div>
+              <div><span style={{ color: '#59636e', fontWeight: '600' }}>Allocated: </span>{updateModal.qty_allocated}</div>
               <div>
-                <span style={{ color: '#8b949e', fontWeight: '600' }}>Total Returned So Far: </span>
+                <span style={{ color: '#59636e', fontWeight: '600' }}>Total Returned So Far: </span>
                 {updateModal.qty_returned || 0}
               </div>
               <div>
-                <span style={{ color: '#8b949e', fontWeight: '600' }}>Remaining: </span>
+                <span style={{ color: '#59636e', fontWeight: '600' }}>Remaining: </span>
                 {updateModal.qty_remaining != null
                   ? Number(updateModal.qty_remaining)
                   : Number(updateModal.qty_allocated) - Number(updateModal.qty_returned || 0)}
@@ -2333,7 +2333,7 @@ function FinishingView({ user, onLogout }) {
               </button>
               <button
                 className="btn btn-small"
-                style={{ background: '#21262d', color: '#8b949e', padding: '12px 24px' }}
+                style={{ background: '#f6f8fa', color: '#59636e', padding: '12px 24px' }}
                 onClick={closeModal}
               >
                 Cancel

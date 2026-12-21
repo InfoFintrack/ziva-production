@@ -1,35 +1,35 @@
 /* ── DARK THEME — CSS VARIABLES ──────────── */
 :root {
-  --bg-canvas:      #0d1117;
-  --bg-card:        #161b22;
-  --bg-card-hover:  #1c2129;
-  --bg-input:       #21262d;
-  --bg-input-focus: #282e36;
-  --border-default: #30363d;
-  --border-muted:   #21262d;
+  --bg-canvas:      #ffffff;
+  --bg-card:        #ffffff;
+  --bg-card-hover:  #f6f8fa;
+  --bg-input:       #f6f8fa;
+  --bg-input-focus: #ffffff;
+  --border-default: #d0d7de;
+  --border-muted:   #f6f8fa;
   --accent:         #4a7cc9;
   --accent-hover:   #5a8dd6;
-  --accent-subtle:  #1c2d4a;
-  --accent-text:    #79a5dc;
-  --text-primary:   #e6edf3;
-  --text-secondary: #8b949e;
-  --text-muted:     #484f58;
+  --accent-subtle:  #ddf4ff;
+  --accent-text:    #0969da;
+  --text-primary:   #1f2328;
+  --text-secondary: #59636e;
+  --text-muted:     #8c959f;
   --text-on-accent: #ffffff;
-  --success:        #3fb950;
-  --success-bg:     #0d2818;
-  --success-border: #1b4a28;
-  --error:          #f85149;
-  --error-bg:       #3d1417;
-  --error-border:   #5c2124;
-  --warning:        #d29922;
-  --warning-bg:     #2d2208;
-  --warning-border: #4d3a0e;
+  --success:        #1a7f37;
+  --success-bg:     #dafbe1;
+  --success-border: #aceebb;
+  --error:          #cf222e;
+  --error-bg:       #ffebe9;
+  --error-border:   #ffcecb;
+  --warning:        #9a6700;
+  --warning-bg:     #fff8c5;
+  --warning-border: #f5e0a0;
   --danger:         #da3633;
   --danger-hover:   #b62324;
-  --navbar-bg:      #0d1117;
-  --shadow-sm:      0 1px 0 rgba(0,0,0,0.4);
-  --shadow-card:    0 1px 3px rgba(0,0,0,0.3), 0 0 0 1px var(--border-default);
-  --shadow-modal:   0 16px 48px rgba(0,0,0,0.5);
+  --navbar-bg:      #ffffff;
+  --shadow-sm:      0 1px 0 rgba(31,35,40,0.04);
+  --shadow-card:    0 1px 3px rgba(31,35,40,0.08), 0 0 0 1px var(--border-default);
+  --shadow-modal:   0 16px 48px rgba(31,35,40,0.2);
 }
 
 * {
@@ -375,7 +375,7 @@ tr:hover {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(31, 35, 40, 0.45);
   z-index: 1000;
   display: flex;
   align-items: center;

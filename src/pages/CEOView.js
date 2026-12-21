@@ -46,9 +46,9 @@ const getCMTStatusBadge = (status) => {
   switch (status) {
     case 'Draft':            return { cls: 'badge badge-pending', style: undefined };
     case 'Pending_Accounts': return { cls: 'badge badge-issued',  style: undefined };
-    case 'Pending_CEO':      return { cls: 'badge', style: { background: '#d29922', color: 'white' } };
-    case 'Approved':         return { cls: 'badge', style: { background: '#3fb950', color: 'white' } };
-    case 'Rejected':         return { cls: 'badge', style: { background: '#f85149', color: 'white' } };
+    case 'Pending_CEO':      return { cls: 'badge', style: { background: '#9a6700', color: 'white' } };
+    case 'Approved':         return { cls: 'badge', style: { background: '#1a7f37', color: 'white' } };
+    case 'Rejected':         return { cls: 'badge', style: { background: '#cf222e', color: 'white' } };
     default:                 return { cls: 'badge badge-pending', style: undefined };
   }
 };
@@ -56,16 +56,16 @@ const getCMTStatusBadge = (status) => {
 // ── Modal sub-components ──────────────────────────────────────────────────────
 const ModalSectionTitle = ({ children }) => (
   <p style={{
-    fontSize: '12px', fontWeight: '700', color: '#e6edf3',
+    fontSize: '12px', fontWeight: '700', color: '#1f2328',
     textTransform: 'uppercase', letterSpacing: '0.5px',
     margin: '20px 0 12px', paddingBottom: '6px',
-    borderBottom: '1px solid #30363d',
+    borderBottom: '1px solid #d0d7de',
   }}>{children}</p>
 );
 
 const ModalSubTitle = ({ children }) => (
   <p style={{
-    fontSize: '11px', fontWeight: '600', color: '#8b949e',
+    fontSize: '11px', fontWeight: '600', color: '#59636e',
     textTransform: 'uppercase', letterSpacing: '0.4px',
     marginTop: '14px', marginBottom: '8px',
   }}>{children}</p>
@@ -73,8 +73,8 @@ const ModalSubTitle = ({ children }) => (
 
 const FieldView = ({ label, value }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-    <span style={{ fontSize: '11px', fontWeight: '600', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label}</span>
-    <span style={{ fontSize: '14px', color: '#e6edf3', fontWeight: '500' }}>{value ?? '—'}</span>
+    <span style={{ fontSize: '11px', fontWeight: '600', color: '#59636e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label}</span>
+    <span style={{ fontSize: '14px', color: '#1f2328', fontWeight: '500' }}>{value ?? '—'}</span>
   </div>
 );
 
@@ -289,12 +289,12 @@ function CEOView({ user, onLogout }) {
       >
         <div className="modal-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '4px' }}>
-            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#e6edf3' }}>
+            <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#1f2328' }}>
               CMT Rate Detail — {r.po_number}
             </h3>
             <button
               onClick={closeModal}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#8b949e', lineHeight: 1, padding: '0 4px' }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#59636e', lineHeight: 1, padding: '0 4px' }}
             >
               ✕
             </button>
@@ -312,13 +312,13 @@ function CEOView({ user, onLogout }) {
             <FieldGrid>
               <FieldView label="PO Number" value={r.po_number} />
               <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                <span style={{ fontSize: '11px', fontWeight: '600', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>Color / Design</span>
+                <span style={{ fontSize: '11px', fontWeight: '600', color: '#59636e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>Color / Design</span>
                 <input
                   type="text"
                   name="color_design"
                   value={editForm.color_design || ''}
                   onChange={handleEditFormChange}
-                  style={{ padding: '8px 10px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '14px' }}
+                  style={{ padding: '8px 10px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '14px' }}
                 />
               </div>
             </FieldGrid>
@@ -337,9 +337,9 @@ function CEOView({ user, onLogout }) {
           <FieldGrid>
             {SEC_B.map(({ key, label }) => isEditMode ? (
               <div key={key} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                <span style={{ fontSize: '11px', fontWeight: '600', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
+                <span style={{ fontSize: '11px', fontWeight: '600', color: '#59636e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
                 <input type="number" name={key} value={editForm[key] ?? ''} onChange={handleEditFormChange} min="0"
-                  style={{ padding: '8px 10px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '14px' }} />
+                  style={{ padding: '8px 10px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '14px' }} />
               </div>
             ) : (
               <FieldView key={key} label={`${label} (PKR)`} value={r[key] != null ? Number(r[key]).toLocaleString() : '0'} />
@@ -352,9 +352,9 @@ function CEOView({ user, onLogout }) {
           <FieldGrid>
             {SEC_C_SHIRT.map(({ key, label }) => isEditMode ? (
               <div key={key} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                <span style={{ fontSize: '11px', fontWeight: '600', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
+                <span style={{ fontSize: '11px', fontWeight: '600', color: '#59636e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
                 <input type="number" name={key} value={editForm[key] ?? ''} onChange={handleEditFormChange} min="0"
-                  style={{ padding: '8px 10px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '14px' }} />
+                  style={{ padding: '8px 10px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '14px' }} />
               </div>
             ) : (
               <FieldView key={key} label={`${label} (PKR)`} value={r[key] != null ? Number(r[key]).toLocaleString() : '0'} />
@@ -364,9 +364,9 @@ function CEOView({ user, onLogout }) {
           <FieldGrid>
             {SEC_C_TROUSER.map(({ key, label }) => isEditMode ? (
               <div key={key} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                <span style={{ fontSize: '11px', fontWeight: '600', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
+                <span style={{ fontSize: '11px', fontWeight: '600', color: '#59636e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
                 <input type="number" name={key} value={editForm[key] ?? ''} onChange={handleEditFormChange} min="0"
-                  style={{ padding: '8px 10px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '14px' }} />
+                  style={{ padding: '8px 10px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '14px' }} />
               </div>
             ) : (
               <FieldView key={key} label={`${label} (PKR)`} value={r[key] != null ? Number(r[key]).toLocaleString() : '0'} />
@@ -376,9 +376,9 @@ function CEOView({ user, onLogout }) {
           <FieldGrid>
             {SEC_C_DUPATTA.map(({ key, label }) => isEditMode ? (
               <div key={key} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                <span style={{ fontSize: '11px', fontWeight: '600', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
+                <span style={{ fontSize: '11px', fontWeight: '600', color: '#59636e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>{label} (PKR)</span>
                 <input type="number" name={key} value={editForm[key] ?? ''} onChange={handleEditFormChange} min="0"
-                  style={{ padding: '8px 10px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '14px' }} />
+                  style={{ padding: '8px 10px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '14px' }} />
               </div>
             ) : (
               <FieldView key={key} label={`${label} (PKR)`} value={r[key] != null ? Number(r[key]).toLocaleString() : '0'} />
@@ -390,9 +390,9 @@ function CEOView({ user, onLogout }) {
           <FieldGrid>
             {isEditMode ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                <span style={{ fontSize: '11px', fontWeight: '600', color: '#8b949e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>Quality &amp; Packing (PKR)</span>
+                <span style={{ fontSize: '11px', fontWeight: '600', color: '#59636e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>Quality &amp; Packing (PKR)</span>
                 <input type="number" name="quality_packing" value={editForm.quality_packing ?? ''} onChange={handleEditFormChange} min="0"
-                  style={{ padding: '8px 10px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '14px' }} />
+                  style={{ padding: '8px 10px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '14px' }} />
               </div>
             ) : (
               <FieldView label="Quality &amp; Packing (PKR)" value={r.quality_packing != null ? Number(r.quality_packing).toLocaleString() : '0'} />
@@ -408,7 +408,7 @@ function CEOView({ user, onLogout }) {
           </FieldGrid>
 
           {/* META */}
-          <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid #30363d' }}>
+          <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid #d0d7de' }}>
             <FieldGrid>
               <FieldView label="Submitted By" value={r.submitted_by} />
               <FieldView label="Submitted Date" value={r.submitted_at ? new Date(r.submitted_at).toLocaleDateString('en-GB') : '—'} />
@@ -420,14 +420,14 @@ function CEOView({ user, onLogout }) {
 
           {/* Rejection remarks */}
           {r.status === 'Rejected' && (r.accounts_remarks || r.ceo_remarks) && (
-            <div style={{ marginTop: '12px', padding: '10px 14px', background: '#3d1417', borderRadius: '8px', border: '1px solid #5c2124' }}>
+            <div style={{ marginTop: '12px', padding: '10px 14px', background: '#ffebe9', borderRadius: '8px', border: '1px solid #ffcecb' }}>
               {r.accounts_remarks && (
-                <p style={{ fontSize: '13px', color: '#f85149', margin: 0 }}>
+                <p style={{ fontSize: '13px', color: '#cf222e', margin: 0 }}>
                   <strong>Accounts remarks:</strong> {r.accounts_remarks}
                 </p>
               )}
               {r.ceo_remarks && (
-                <p style={{ fontSize: '13px', color: '#f85149', margin: r.accounts_remarks ? '6px 0 0' : 0 }}>
+                <p style={{ fontSize: '13px', color: '#cf222e', margin: r.accounts_remarks ? '6px 0 0' : 0 }}>
                   <strong>CEO remarks:</strong> {r.ceo_remarks}
                 </p>
               )}
@@ -435,7 +435,7 @@ function CEOView({ user, onLogout }) {
           )}
 
           {/* Footer buttons */}
-          <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #30363d', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '24px', paddingTop: '16px', borderTop: '1px solid #d0d7de', flexWrap: 'wrap' }}>
             {modalContext === 'pending' && !isEditMode && (
               <>
                 {showRejectInput ? (
@@ -445,7 +445,7 @@ function CEOView({ user, onLogout }) {
                       placeholder="Rejection reason (required)"
                       value={rejectInput}
                       onChange={e => setRejectInput(e.target.value)}
-                      style={{ flex: 1, minWidth: '180px', padding: '8px 12px', border: '1px solid #30363d', borderRadius: '6px', fontSize: '13px' }}
+                      style={{ flex: 1, minWidth: '180px', padding: '8px 12px', border: '1px solid #d0d7de', borderRadius: '6px', fontSize: '13px' }}
                     />
                     <button
                       className="btn btn-danger btn-small"
@@ -459,7 +459,7 @@ function CEOView({ user, onLogout }) {
                       className="btn btn-small"
                       onClick={() => { setShowRejectInput(false); setRejectInput(''); setModalMessage(null); }}
                       disabled={modalActing}
-                      style={{ width: 'auto', background: '#1c2d4a', color: '#e6edf3' }}
+                      style={{ width: 'auto', background: '#ddf4ff', color: '#1f2328' }}
                     >
                       Cancel
                     </button>
@@ -485,7 +485,7 @@ function CEOView({ user, onLogout }) {
                     <button
                       className="btn btn-small"
                       onClick={closeModal}
-                      style={{ width: 'auto', background: '#1c2d4a', color: '#e6edf3' }}
+                      style={{ width: 'auto', background: '#ddf4ff', color: '#1f2328' }}
                     >
                       Close
                     </button>
@@ -510,7 +510,7 @@ function CEOView({ user, onLogout }) {
                       className="btn btn-small"
                       onClick={() => { setModalMode('view'); setModalMessage(null); }}
                       disabled={editSubmitting}
-                      style={{ width: 'auto', background: '#1c2d4a', color: '#e6edf3' }}
+                      style={{ width: 'auto', background: '#ddf4ff', color: '#1f2328' }}
                     >
                       Cancel
                     </button>
@@ -527,7 +527,7 @@ function CEOView({ user, onLogout }) {
                     <button
                       className="btn btn-small"
                       onClick={closeModal}
-                      style={{ width: 'auto', background: '#1c2d4a', color: '#e6edf3' }}
+                      style={{ width: 'auto', background: '#ddf4ff', color: '#1f2328' }}
                     >
                       Close
                     </button>
@@ -540,7 +540,7 @@ function CEOView({ user, onLogout }) {
               <button
                 className="btn btn-small"
                 onClick={closeModal}
-                style={{ width: 'auto', background: '#1c2d4a', color: '#e6edf3' }}
+                style={{ width: 'auto', background: '#ddf4ff', color: '#1f2328' }}
               >
                 Close
               </button>
@@ -566,7 +566,7 @@ function CEOView({ user, onLogout }) {
             {pendingLoading ? (
               <div className="loading"><div className="spinner"></div>Loading pending rates...</div>
             ) : pendingRates.length === 0 ? (
-              <p style={{ color: '#8b949e', textAlign: 'center', padding: '20px' }}>No pending rates. All caught up.</p>
+              <p style={{ color: '#59636e', textAlign: 'center', padding: '20px' }}>No pending rates. All caught up.</p>
             ) : (
               <div className="table-container">
                 <table>
@@ -603,13 +603,13 @@ function CEOView({ user, onLogout }) {
                   placeholder="Search by PO or submitted by..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  style={{ padding: '8px 12px', border: '1px solid #30363d', borderRadius: '8px', fontSize: '14px', width: '260px' }}
+                  style={{ padding: '8px 12px', border: '1px solid #d0d7de', borderRadius: '8px', fontSize: '14px', width: '260px' }}
                 />
                 <button
                   className="btn btn-small"
                   onClick={handleExcelExport}
                   disabled={filteredRates.length === 0}
-                  style={{ width: 'auto', background: '#3fb950', color: 'white', whiteSpace: 'nowrap' }}
+                  style={{ width: 'auto', background: '#1a7f37', color: 'white', whiteSpace: 'nowrap' }}
                 >
                   ↓ Excel
                 </button>
@@ -619,7 +619,7 @@ function CEOView({ user, onLogout }) {
             {allLoading ? (
               <div className="loading"><div className="spinner"></div>Loading rates...</div>
             ) : filteredRates.length === 0 ? (
-              <p style={{ color: '#8b949e', textAlign: 'center', padding: '20px' }}>
+              <p style={{ color: '#59636e', textAlign: 'center', padding: '20px' }}>
                 {allRates.length === 0 ? 'No CMT rates found.' : 'No results match your search.'}
               </p>
             ) : (

@@ -108,7 +108,7 @@ export default function ProductionFlowView({ user, onLogout, home }) {
     } catch (err) { setOpeningMessage(err.message || 'Request failed.'); }
   };
 
-  return <div className="app-container production-dashboard"><nav className="navbar"><ProdFlowLogo height={32} /><div className="user-info"><Link to={home} style={{ color: '#a6c2f5' }}>← My workspace</Link><span>{user.name}</span><button className="btn btn-danger btn-small" onClick={onLogout}>Logout</button></div></nav><div className="main-content executive">
+  return <div className="app-container production-dashboard"><nav className="navbar"><ProdFlowLogo height={32} /><div className="user-info"><Link to={home} style={{ color: '#0969da' }}>← My workspace</Link><span>{user.name}</span><button className="btn btn-danger btn-small" onClick={onLogout}>Logout</button></div></nav><div className="main-content executive">
     <header className="executive-hero"><div><span className="executive-eyebrow">PRODFLOW / OPERATIONS</span><h1>Production flow</h1><Link to="/controls">Set balances, reconciliation, approvals & history →</Link><p>Pieces from cutting to dispatch, with quality, yield and vendor balances. Scroll inside each panel for more rows or columns.</p></div><button onClick={load}>↻ Refresh</button></header>
     {error && <div className="executive-message executive-error" role="alert">{error}</div>}
     {data && <>

@@ -9,7 +9,7 @@ export const ProdFlowMark = ({size=36}) => <svg width={size} height={size} viewB
 
 const ProdFlowLogo = ({height=36}) => <svg height={height} viewBox="0 0 270 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ProdFlow — Production management">
   <g transform="translate(1 5)"><ProdFlowMark size={48}/></g>
-  <text x="62" y="32" fontFamily="Arial,sans-serif" fontSize="27" fontWeight="700" letterSpacing="-0.8" fill="#E5EEFF">Prod<tspan fill="#72A7F5">Flow</tspan></text>
-  <text x="63" y="47" fontFamily="Arial,sans-serif" fontSize="7" fontWeight="600" letterSpacing="1.7" fill="#91A6C4">PRODUCTION MANAGEMENT</text>
+  <text x="62" y="32" fontFamily="Arial,sans-serif" fontSize="27" fontWeight="700" letterSpacing="-0.8" fill="#1f2328">Prod<tspan fill="#0969da">Flow</tspan></text>
+  <text x="63" y="47" fontFamily="Arial,sans-serif" fontSize="7" fontWeight="600" letterSpacing="1.7" fill="#57606a">PRODUCTION MANAGEMENT</text>
 </svg>;
 export default ProdFlowLogo;

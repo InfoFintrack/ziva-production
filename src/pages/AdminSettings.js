@@ -386,7 +386,7 @@ function AdminSettings({ user, onLogout }) {
           <button
             className="btn btn-small"
             onClick={() => navigate(backPath)}
-            style={{ width: 'auto', background: '#1c2d4a', color: '#e6edf3' }}
+            style={{ width: 'auto', background: '#ddf4ff', color: '#1f2328' }}
           >
             ← Back
           </button>
@@ -415,7 +415,7 @@ function AdminSettings({ user, onLogout }) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <h3 style={{ margin: 0, borderBottom: 'none', padding: 0 }}>Users</h3>
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <button className="btn btn-small" onClick={loadUsers} style={{ width: 'auto', background: '#161b22', color: '#e6edf3' }}>
+                  <button className="btn btn-small" onClick={loadUsers} style={{ width: 'auto', background: '#ffffff', color: '#1f2328' }}>
                     ↻ Refresh
                   </button>
                   <button className="btn btn-small btn-success" onClick={openAddUser} style={{ width: 'auto' }}>
@@ -427,7 +427,7 @@ function AdminSettings({ user, onLogout }) {
               {usersLoading ? (
                 <div className="loading"><div className="spinner"></div>Loading users...</div>
               ) : users.length === 0 ? (
-                <p style={{ color: '#8b949e', textAlign: 'center', padding: '20px' }}>No users found.</p>
+                <p style={{ color: '#59636e', textAlign: 'center', padding: '20px' }}>No users found.</p>
               ) : (
                 <div className="table-container">
                   <table>
@@ -451,13 +451,13 @@ function AdminSettings({ user, onLogout }) {
                           </td>
                           <td>
                             <div style={{ display: 'flex', gap: '8px' }}>
-                              <button className="btn btn-small" onClick={() => openEditUser(u)} style={{ background: '#2d2208', color: '#d29922', width: 'auto' }}>
+                              <button className="btn btn-small" onClick={() => openEditUser(u)} style={{ background: '#fff8c5', color: '#9a6700', width: 'auto' }}>
                                 Edit
                               </button>
                               <button
                                 className="btn btn-small"
                                 onClick={() => handleDeactivate(u)}
-                                style={{ background: u.Status === 'Active' ? '#f8d7da' : '#d1e7dd', color: u.Status === 'Active' ? '#58151c' : '#0a3622', width: 'auto' }}
+                                style={{ background: u.Status === 'Active' ? '#f8d7da' : '#d1e7dd', color: u.Status === 'Active' ? '#ffebe9' : '#dafbe1', width: 'auto' }}
                               >
                                 {u.Status === 'Active' ? 'Deactivate' : 'Reactivate'}
                               </button>
@@ -479,7 +479,7 @@ function AdminSettings({ user, onLogout }) {
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <h3 style={{ margin: 0, borderBottom: 'none', padding: 0 }}>Dropdown Values</h3>
-                <button className="btn btn-small" onClick={loadDropdowns} style={{ width: 'auto', background: '#161b22', color: '#e6edf3' }}>
+                <button className="btn btn-small" onClick={loadDropdowns} style={{ width: 'auto', background: '#ffffff', color: '#1f2328' }}>
                   ↻ Refresh
                 </button>
               </div>
@@ -491,15 +491,15 @@ function AdminSettings({ user, onLogout }) {
                   {DROPDOWN_FIELDS.map(fieldDef => {
                     const values = dropdowns[fieldDef.key] || [];
                     return (
-                      <div key={fieldDef.field} style={{ border: '1px solid #30363d', borderRadius: '10px', padding: '16px' }}>
-                        <p style={{ fontWeight: '700', color: '#e6edf3', marginBottom: '12px', fontSize: '13px', textTransform: 'uppercase' }}>
+                      <div key={fieldDef.field} style={{ border: '1px solid #d0d7de', borderRadius: '10px', padding: '16px' }}>
+                        <p style={{ fontWeight: '700', color: '#1f2328', marginBottom: '12px', fontSize: '13px', textTransform: 'uppercase' }}>
                           {fieldDef.label}
                         </p>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px', minHeight: '32px' }}>
                           {values.length === 0 ? (
-                            <span style={{ color: '#8b949e', fontSize: '13px' }}>No values yet</span>
+                            <span style={{ color: '#59636e', fontSize: '13px' }}>No values yet</span>
                           ) : values.map(v => (
-                            <span key={v} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#1c2d4a', color: '#e6edf3', borderRadius: '20px', padding: '4px 10px', fontSize: '13px' }}>
+                            <span key={v} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#ddf4ff', color: '#1f2328', borderRadius: '20px', padding: '4px 10px', fontSize: '13px' }}>
                               {v}
                               <button
                                 onClick={() => handleRemoveDropdown(fieldDef, v)}
@@ -517,7 +517,7 @@ function AdminSettings({ user, onLogout }) {
                             value={newValues[fieldDef.field]}
                             onChange={e => setNewValues(prev => ({ ...prev, [fieldDef.field]: e.target.value }))}
                             onKeyDown={e => e.key === 'Enter' && handleAddDropdown(fieldDef)}
-                            style={{ flex: 1, padding: '7px 10px', border: '1px solid #30363d', borderRadius: '7px', fontSize: '13px' }}
+                            style={{ flex: 1, padding: '7px 10px', border: '1px solid #d0d7de', borderRadius: '7px', fontSize: '13px' }}
                           />
                           <button
                             className="btn btn-small btn-success"
@@ -547,25 +547,25 @@ function AdminSettings({ user, onLogout }) {
                     placeholder="Search by name or code..."
                     value={stitcherSearch}
                     onChange={e => setStitcherSearch(e.target.value)}
-                    style={{ padding: '7px 12px', border: '1px solid #30363d', borderRadius: '8px', fontSize: '13px', width: '200px' }}
+                    style={{ padding: '7px 12px', border: '1px solid #d0d7de', borderRadius: '8px', fontSize: '13px', width: '200px' }}
                   />
                   <select
                     value={stitcherStatusFilter}
                     onChange={e => setStitcherStatusFilter(e.target.value)}
-                    style={{ padding: '7px 10px', border: '1px solid #30363d', borderRadius: '8px', fontSize: '13px' }}
+                    style={{ padding: '7px 10px', border: '1px solid #d0d7de', borderRadius: '8px', fontSize: '13px' }}
                   >
                     <option value="All">All</option>
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
                   </select>
-                  <button className="btn btn-small" onClick={loadStitchers} style={{ width: 'auto', background: '#161b22', color: '#e6edf3' }}>
+                  <button className="btn btn-small" onClick={loadStitchers} style={{ width: 'auto', background: '#ffffff', color: '#1f2328' }}>
                     ↻ Refresh
                   </button>
                   <button
                     className="btn btn-small"
                     onClick={handleExcelExport}
                     disabled={filteredStitchers.length === 0}
-                    style={{ width: 'auto', background: '#3fb950', color: 'white', whiteSpace: 'nowrap' }}
+                    style={{ width: 'auto', background: '#1a7f37', color: 'white', whiteSpace: 'nowrap' }}
                   >
                     ↓ Excel
                   </button>
@@ -575,7 +575,7 @@ function AdminSettings({ user, onLogout }) {
               {stitchersLoading ? (
                 <div className="loading"><div className="spinner"></div>Loading stitchers...</div>
               ) : filteredStitchers.length === 0 ? (
-                <p style={{ color: '#8b949e', textAlign: 'center', padding: '20px' }}>
+                <p style={{ color: '#59636e', textAlign: 'center', padding: '20px' }}>
                   {stitchers.length === 0 ? 'No stitchers found.' : 'No results match your search.'}
                 </p>
               ) : (
@@ -605,7 +605,7 @@ function AdminSettings({ user, onLogout }) {
                           <td>{s.phone}</td>
                           <td>
                             {s.cnic ? s.cnic : (
-                              <span style={{ background: '#2d2208', color: '#d29922', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.3px' }}>
+                              <span style={{ background: '#fff8c5', color: '#9a6700', borderRadius: '20px', padding: '3px 10px', fontSize: '11px', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.3px' }}>
                                 Missing
                               </span>
                             )}
@@ -622,8 +622,8 @@ function AdminSettings({ user, onLogout }) {
                                 onClick={() => handleStitcherStatusToggle(s)}
                                 disabled={stitcherStatusWorking[s.id]}
                                 style={{
-                                  background: s.status === 'Active' ? '#3a1719' : '#12331e',
-                                  color: s.status === 'Active' ? '#f85149' : '#3fb950',
+                                  background: s.status === 'Active' ? '#ffebe9' : '#dafbe1',
+                                  color: s.status === 'Active' ? '#cf222e' : '#1a7f37',
                                   width: 'auto',
                                 }}
                               >
@@ -632,7 +632,7 @@ function AdminSettings({ user, onLogout }) {
                               <button
                                 className="btn btn-small"
                                 onClick={() => openEditStitcher(s)}
-                                style={{ background: '#2d2208', color: '#d29922', width: 'auto' }}
+                                style={{ background: '#fff8c5', color: '#9a6700', width: 'auto' }}
                               >
                                 Edit
                               </button>
@@ -652,8 +652,8 @@ function AdminSettings({ user, onLogout }) {
       {/* ── USER ADD / EDIT MODAL ── */}
       {userModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
-          <div style={{ background: '#161b22', borderRadius: '16px', padding: '32px', width: '100%', maxWidth: '420px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
-            <h3 style={{ marginBottom: '20px', color: '#e6edf3' }}>
+          <div style={{ background: '#ffffff', borderRadius: '16px', padding: '32px', width: '100%', maxWidth: '420px', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+            <h3 style={{ marginBottom: '20px', color: '#1f2328' }}>
               {userModal.mode === 'add' ? 'Add New User' : 'Edit User'}
             </h3>
 
@@ -711,10 +711,10 @@ function AdminSettings({ user, onLogout }) {
         <div className="modal-overlay" onClick={e => { if (e.target === e.currentTarget) setEditModal(null); }}>
           <div className="modal-card">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px' }}>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#e6edf3' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700', color: '#1f2328' }}>
                 Edit Stitcher — {editModal.stitcher_code}
               </h3>
-              <button onClick={() => setEditModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#8b949e', lineHeight: 1, padding: '0 4px' }}>✕</button>
+              <button onClick={() => setEditModal(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', color: '#59636e', lineHeight: 1, padding: '0 4px' }}>✕</button>
             </div>
 
             {editErrors._server && (
@@ -724,33 +724,33 @@ function AdminSettings({ user, onLogout }) {
             <div className="form-group">
               <label>Name *</label>
               <input type="text" name="name" value={editForm.name} onChange={handleEditFormChange} placeholder="Full name"
-                style={editErrors.name ? { bordercolor: '#f85149' } : {}} />
-              {editErrors.name && <p style={{ fontSize: '12px', color: '#f85149', marginTop: '4px', fontWeight: '600' }}>{editErrors.name}</p>}
+                style={editErrors.name ? { bordercolor: '#cf222e' } : {}} />
+              {editErrors.name && <p style={{ fontSize: '12px', color: '#cf222e', marginTop: '4px', fontWeight: '600' }}>{editErrors.name}</p>}
             </div>
 
             <div className="form-group">
               <label>Phone *</label>
               <input type="text" name="phone" value={editForm.phone} onChange={handleEditFormChange} placeholder="0300-1234567"
-                style={editErrors.phone ? { bordercolor: '#f85149' } : {}} />
-              {editErrors.phone && <p style={{ fontSize: '12px', color: '#f85149', marginTop: '4px', fontWeight: '600' }}>{editErrors.phone}</p>}
+                style={editErrors.phone ? { bordercolor: '#cf222e' } : {}} />
+              {editErrors.phone && <p style={{ fontSize: '12px', color: '#cf222e', marginTop: '4px', fontWeight: '600' }}>{editErrors.phone}</p>}
             </div>
 
             <div className="form-group">
               <label>CNIC (optional)</label>
               <input type="text" name="cnic" value={editForm.cnic} onChange={handleEditFormChange} placeholder="00000-0000000-0"
-                style={editErrors.cnic ? { bordercolor: '#f85149' } : {}} />
-              {editErrors.cnic && <p style={{ fontSize: '12px', color: '#f85149', marginTop: '4px', fontWeight: '600' }}>{editErrors.cnic}</p>}
+                style={editErrors.cnic ? { bordercolor: '#cf222e' } : {}} />
+              {editErrors.cnic && <p style={{ fontSize: '12px', color: '#cf222e', marginTop: '4px', fontWeight: '600' }}>{editErrors.cnic}</p>}
             </div>
 
             <div className="form-grid" style={{ marginBottom: 0 }}>
               <div className="form-group">
                 <label>Specialization *</label>
                 <select name="specialization" value={editForm.specialization} onChange={handleEditFormChange}
-                  style={editErrors.specialization ? { bordercolor: '#f85149' } : {}}>
+                  style={editErrors.specialization ? { bordercolor: '#cf222e' } : {}}>
                   <option value="">Select</option>
                   {SPECIALIZATIONS.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
-                {editErrors.specialization && <p style={{ fontSize: '12px', color: '#f85149', marginTop: '4px', fontWeight: '600' }}>{editErrors.specialization}</p>}
+                {editErrors.specialization && <p style={{ fontSize: '12px', color: '#cf222e', marginTop: '4px', fontWeight: '600' }}>{editErrors.specialization}</p>}
               </div>
 
               <div className="form-group">

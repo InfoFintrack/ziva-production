@@ -7,7 +7,7 @@ function Example({initial='',required=true}) {
 }
 test('typing a short colour works without choosing a suggestion and stays readable',()=>{
  render(<Example/>);const input=screen.getByRole('textbox',{name:'Colour'});
- fireEvent.focus(input);expect(input.style.background).toBe('rgb(16, 25, 38)');
+ fireEvent.focus(input);expect(input.style.background).toBe('rgb(246, 248, 250)');
  fireEvent.change(input,{target:{value:' red '}});fireEvent.blur(input);
  expect(input.value).toBe('Red');fireEvent.click(screen.getByText('Check'));expect(screen.getByRole('status').textContent).toBe('true');
  expect(screen.queryByText(/at least 3/)).toBeNull();
