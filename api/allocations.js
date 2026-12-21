@@ -2,6 +2,7 @@ const { getPool } = require('./_lib/db');
 const { authenticateToken } = require('./_lib/auth');
 
 const { requireControls, controlTransaction } = require('./_lib/controls');
+const { canScan } = require('./_lib/scanAccess');
 const ALLOWED_ROLES = ['Supervisor', 'Admin', 'Finishing'];
 const LIVE_STATUS = `CASE WHEN qty_allocated <= qty_returned THEN 'Complete'
   WHEN allocation_date::date < CURRENT_DATE - 14 THEN 'Overdue'
@@ -70,11 +71,14 @@ export default async function handler(req, res) {
     }
 
   } else if (req.method === 'POST') {
-    if (!ALLOWED_ROLES.includes(user.role)) {
+    // Cutting may allocate only through the job-card scan, and only while the scan is switched on.
+    const scanCutting = user.role === 'Cutting' && canScan(user) && req.body?.source === 'scan';
+    if (!ALLOWED_ROLES.includes(user.role) && !scanCutting) {
       return res.status(403).json({ success: false, error: 'Access denied' });
     }
 
-    const { po_number, component, stitcher_code, qty_allocated, allocation_date, remarks, module_type } = req.body;
+    const { po_number, component, stitcher_code, qty_allocated, allocation_date, remarks } = req.body;
+    const module_type = scanCutting ? 'Stitching' : req.body.module_type;
     if ((user.role==='Finishing' && module_type!=='Finishing') || (user.role==='Supervisor' && module_type && module_type!=='Stitching')) return res.status(403).json({success:false,message:'Allocate only within your own production module.'});
 
     if (!po_number || !component || !stitcher_code || !qty_allocated) {
@@ -130,7 +134,8 @@ export default async function handler(req, res) {
     }
 
   } else if (req.method === 'PUT') {
-    if (!ALLOWED_ROLES.includes(user.role)) {
+    const scanCutting = user.role === 'Cutting' && canScan(user) && req.body?.source === 'scan' && req.body?.action !== 'accept_rework';
+    if (!ALLOWED_ROLES.includes(user.role) && !scanCutting) {
       return res.status(403).json({ success: false, error: 'Access denied' });
     }
 

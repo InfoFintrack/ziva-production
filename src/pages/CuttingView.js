@@ -8,6 +8,8 @@ import PoweredByFintrack from '../components/PoweredByFintrack';
 import {groupAllocations,prepareBulkClaims} from '../bulkClaims';
 import ClaimAvailabilityNotice from '../components/ClaimAvailabilityNotice';
 import useClaimAvailability from '../useClaimAvailability';
+import ScanJobCards from '../components/ScanJobCards';
+import { getScanAccess } from '../api';
 
 // ── CMT Rate form constants ──────────────────────────────────────────────────
 
@@ -279,6 +281,9 @@ function CuttingView({ user, onLogout }) {
   const [plEntries,        setPlEntries]        = useState([]);
   const [plEntriesLoading, setPlEntriesLoading] = useState(false);
   const [plSubTab,         setPlSubTab]         = useState('log');
+  // Job-card scan tab: shown only when Vercel SCAN_UPLOAD_USERS includes this login
+  const [scanAllowed,      setScanAllowed]      = useState(false);
+  useEffect(() => { getScanAccess().then(r => setScanAllowed(!!r?.allowed)).catch(() => {}); }, []);
   const [plSelectedOps,    setPlSelectedOps]    = useState([]);
   const [claimRefresh, setClaimRefresh] = useState(0);
   const claimStatus = useClaimAvailability(plForm.po_number, plForm.stitcher_code, plForm.department, plSelectedOps, claimRefresh);
@@ -1900,6 +1905,7 @@ function CuttingView({ user, onLogout }) {
               <button style={plSubTabStyle('log')}       onClick={() => setPlSubTab('log')}>Log Entry</button>
               <button style={plSubTabStyle('entries')}   onClick={() => setPlSubTab('entries')}>My Entries</button>
               <button style={plSubTabStyle('dashboard')} onClick={() => setPlSubTab('dashboard')}>Stitcher Dashboard</button>
+              {scanAllowed && <button style={plSubTabStyle('scan')} onClick={() => setPlSubTab('scan')}>Scan Job Cards</button>}
             </div>
 
             {/* ── Sub-tab 1: Log Entry ─────────────────────────────────── */}
@@ -2260,6 +2266,17 @@ function CuttingView({ user, onLogout }) {
             )}
 
             {/* ── Sub-tab 3: Stitcher Dashboard ────────────────────────── */}
+            {plSubTab === 'scan' && scanAllowed && (
+              <ScanJobCards
+                stitchers={plStitchers}
+                pos={plPos}
+                today={PL_TODAY}
+                colorFor={(po, dept, op) => deriveColor(plPos, po, dept, op)}
+                onSubmitted={plLoadMyEntries}
+                onStitcherAdded={st => setPlStitchers(prev => [...prev, st])}
+              />
+            )}
+
             {plSubTab === 'dashboard' && (
               <div className="stitcher-dashboard-print">
                 <div className="card">

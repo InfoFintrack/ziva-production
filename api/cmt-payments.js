@@ -101,6 +101,78 @@ async function recoverAdvance(client, payment, actor) {
   return recovery;
 }
 
+// ── Job-card scan (AI reading) ───────────────────────────────────────────────
+// Switched on only by Vercel env vars: ANTHROPIC_API_KEY and SCAN_UPLOAD_USERS
+// (comma-separated ProdFlow login names). Delete either variable to turn it off.
+// It only READS a card and returns suggestions; nothing is saved here.
+const SCAN_MEDIA = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'];
+const { canScan } = require('./_lib/scanAccess');
+const SCAN_PROMPT = `This is one scanned stitcher job card from ZIVA PRIVATE LIMITED, a garment factory.
+The printed form has a worker NAME line (with a worker code written beside it such as "Z-28"),
+an ISSUANCE side (SR#, ISSUE DATE, PO#, DESCRIPTION, SIZE, QTY, ADVANCE) and a RECEIVED side
+(RECV DATE, DESCRIPTION, QTY, RATE, AMOUNT). Entries are handwritten.
+
+Read ONLY these: the worker name, the worker code, and for every handwritten row: the PO number,
+the RECEIVED description, the RECEIVED quantity and the RECV DATE. Ignore rates, amounts, totals,
+advances and margin notes.
+
+Rules:
+- Descriptions: "Tros"/"Trs"/"Trouser" -> "trouser"; "Shirt"/"Shrt" -> "shirt"; "Dup"/"Dupatta" -> "dupatta".
+  If it is something else, put garment null and copy the text into description_text.
+- A ditto mark (" or a small u-like mark) means "same as the row above": copy that value and list the field name in "ditto".
+- If the RECEIVED description is blank, use the ISSUANCE description for garment and add "garment" to "ditto".
+- Dates are day-month-year as written (e.g. 15-12-26). Return them exactly as DD-MM-YY.
+- Never guess. If a value is unreadable, return null and list the field in "uncertain". If you can read it but are not sure, return your reading and list it in "uncertain".
+- Include a row only if something is handwritten on it. Leave received_qty null if the RECEIVED side is empty.
+
+Return ONLY this JSON, no other text:
+{"worker_name": string|null, "worker_code": string|null,
+ "rows": [{"sr": number|null, "po_number": string|null, "garment": "shirt"|"trouser"|"dupatta"|null,
+   "description_text": string|null, "received_qty": number|null, "recv_date": string|null,
+   "ditto": [string], "uncertain": [string]}]}`;
+
+class RateLimited extends Error {}
+const cardFromText = text => {
+  const card = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  if (!Array.isArray(card.rows)) card.rows = [];
+  return card;
+};
+
+// Free option: Google Gemini (AI Studio key). Free-tier limits are a few requests per minute.
+async function readWithGemini(data, media_type) {
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+    body: JSON.stringify({
+      contents: [{ role: 'user', parts: [{ inline_data: { mime_type: media_type, data } }, { text: SCAN_PROMPT }] }],
+      generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+    }),
+  });
+  const body = await r.json().catch(() => ({}));
+  if (r.status === 429) throw new RateLimited('Free AI limit reached — waiting.');
+  if (!r.ok) throw new Error(body?.error?.message || `AI reading failed (${r.status}).`);
+  const text = (body.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
+  return cardFromText(text);
+}
+
+async function readJobCard(data, media_type) {
+  if (process.env.GEMINI_API_KEY) return readWithGemini(data, media_type);
+  const block = media_type === 'application/pdf'
+    ? { type: 'document', source: { type: 'base64', media_type, data } }
+    : { type: 'image', source: { type: 'base64', media_type, data } };
+  const r = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: process.env.SCAN_MODEL || 'claude-sonnet-5-5', max_tokens: 2000,
+      messages: [{ role: 'user', content: [block, { type: 'text', text: SCAN_PROMPT }] }] }),
+  });
+  const body = await r.json().catch(() => ({}));
+  if (r.status === 429) throw new RateLimited('AI limit reached — waiting.');
+  if (!r.ok) throw new Error(body?.error?.message || `AI reading failed (${r.status}).`);
+  return cardFromText((body.content || []).filter(c => c.type === 'text').map(c => c.text).join(''));
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, OPTIONS');
@@ -112,6 +184,22 @@ export default async function handler(req, res) {
 
   const pool = getPool();
   const { type } = req.query;
+
+  if (type === 'scan_access') return res.json({ success: true, allowed: canScan(user) });
+  if (type === 'scan_card') {
+    if (req.method !== 'POST') return res.status(405).json({ success: false, message: 'Method not allowed.' });
+    if (!canScan(user)) return res.status(403).json({ success: false, message: 'Scan reading is not enabled for this login.' });
+    const { data, media_type } = req.body || {};
+    if (!SCAN_MEDIA.includes(media_type) || typeof data !== 'string' || !data.length || data.length > 4000000)
+      return res.status(400).json({ success: false, message: 'Upload one page as PDF, JPG or PNG (under 3 MB).' });
+    try {
+      return res.json({ success: true, card: await readJobCard(data, media_type) });
+    } catch (err) {
+      if (err instanceof RateLimited) return res.status(429).json({ success: false, retry: true, message: err.message });
+      console.error('Scan card error:', err.message);
+      return res.status(502).json({ success: false, message: 'Could not read this page. Try again or enter it manually.' });
+    }
+  }
 
   if (type === 'advance_ledger') {
     if (!['Admin', 'Accounts', 'CEO'].includes(user.role)) return res.status(403).json({ success: false, message: 'Access denied.' });

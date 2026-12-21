@@ -122,6 +122,10 @@ export const submitPayment = (data) => post('/api/cmt-payments', data);
 export const updatePayment = (data) => authFetch('/api/cmt-payments', { method: 'PUT', body: JSON.stringify(data) });
 export const logPaymentEntry = (data) => post('/api/cmt-payments', data);
 export const getPaymentEntries = (params = '') => authFetch(`/api/cmt-payments${params}`);
+// Job-card scan (only for logins listed in Vercel SCAN_UPLOAD_USERS)
+export const getScanAccess = () => authFetch('/api/cmt-payments?type=scan_access');
+export const scanJobCard = (data, media_type) => post('/api/cmt-payments?type=scan_card', { data, media_type });
+
 export const getClaimAvailability = ({ po_number, stitcher_code, department, operation }) =>
   authFetch(`/api/cmt-payments?${new URLSearchParams({ type: 'claimable', po_number, stitcher_code, department, operation })}`);
 
