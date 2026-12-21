@@ -12,6 +12,7 @@ const DEPT_OP_TO_RATE_FIELD = {
   'Stitching|Dupatta':            'dupatta',
   'Stitching|Shirt Patching': 'patching',
   'Stitching|Trouser Patching': 'patching',
+  'Stitching|Trouser Safety':   'trouser_safety',
   'Stitching|Dupatta Patching': 'patching',
   'Cutting|Shirt':                'cutting',
   'Cutting|Trouser':              'cutting',

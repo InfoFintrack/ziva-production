@@ -8,7 +8,7 @@ import PoweredByFintrack from '../components/PoweredByFintrack';
 
 // ── Rate field definitions ────────────────────────────────────────────────────
 const ALL_RATE_KEYS = [
-  'cutting', 'shirt', 'trouser', 'dupatta', 'patching',
+  'cutting', 'shirt', 'trouser', 'trouser_safety', 'dupatta', 'patching',
   'fs_clipping', 'fs_heming', 'fs_tussling', 'fs_pressing',
   'ft_clipping', 'ft_heming', 'ft_pressing', 'ft_patching',
   'fd_heming', 'fd_tussling', 'fd_pressing', 'fd_patching',
@@ -19,6 +19,7 @@ const SEC_B = [
   { key: 'cutting', label: 'Cutting' },
   { key: 'shirt', label: 'Shirt' },
   { key: 'trouser', label: 'Trouser' },
+  { key: 'trouser_safety', label: 'Safety Trouser' },
   { key: 'dupatta', label: 'Dupatta' },
   { key: 'patching', label: 'Patching' },
 ];
@@ -478,6 +479,7 @@ function AccountsView({ user, onLogout }) {
       'Cutting': Number(r.cutting) || 0,
       'Shirt': Number(r.shirt) || 0,
       'Trouser': Number(r.trouser) || 0,
+      'Safety Trouser': Number(r.trouser_safety) || 0,
       'Dupatta': Number(r.dupatta) || 0,
       'Patching': Number(r.patching) || 0,
       'FS Clipping': Number(r.fs_clipping) || 0,

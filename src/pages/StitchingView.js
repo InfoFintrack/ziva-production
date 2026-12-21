@@ -9,7 +9,7 @@ const TODAY = new Date().toISOString().split('T')[0];
 const DEPARTMENTS = ['Stitching', 'Finishing Shirt', 'Finishing Trouser', 'Finishing Dupatta'];
 
 const OPERATION_OPTIONS = {
-  'Stitching':          ['Shirt', 'Trouser', 'Dupatta', 'Shirt Patching', 'Trouser Patching', 'Dupatta Patching'],
+  'Stitching':          ['Shirt', 'Trouser', 'Dupatta', 'Shirt Patching', 'Trouser Patching', 'Dupatta Patching', 'Trouser Safety'],
   'Finishing Shirt':    ['Clipping', 'Heming', 'Tussling', 'Pressing'],
   'Finishing Trouser':  ['Clipping', 'Heming', 'Pressing', 'Patching'],
   'Finishing Dupatta':  ['Heming', 'Tussling', 'Pressing', 'Patching'],
@@ -22,6 +22,7 @@ const DEPT_OP_TO_RATE_FIELD = {
   'Stitching|Dupatta':            'dupatta',
   'Stitching|Shirt Patching': 'patching',
   'Stitching|Trouser Patching': 'patching',
+  'Stitching|Trouser Safety':   'trouser_safety',
   'Stitching|Dupatta Patching':           'patching',
   'Finishing Shirt|Clipping':     'fs_clipping',
   'Finishing Shirt|Heming':       'fs_heming',

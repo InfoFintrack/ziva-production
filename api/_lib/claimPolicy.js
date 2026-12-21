@@ -29,7 +29,7 @@ async function claimAvailability(client, claim, excludeId = null) {
       source = await client.query(`SELECT COALESCE(SUM(quantity),0) AS qty FROM production_stage_events
         WHERE po_number=$1 AND component=$2 AND event_type='Cut' AND worker_code=$3`, [po_number, part, stitcher_code]);
     } else {
-      const allocationComponent = department.startsWith('Finishing') ? `${part} ${String(operation).toLowerCase()}` : String(operation).toLowerCase().endsWith('patching') ? String(component).toLowerCase() : part;
+      const allocationComponent = department.startsWith('Finishing') ? `${part} ${String(operation).toLowerCase()}` : (String(operation).toLowerCase().endsWith('patching') || String(component).trim().toLowerCase()==='trouser safety') ? String(component).trim().toLowerCase() : part;
       const moduleType = department.startsWith('Finishing') ? 'Finishing' : 'Stitching';
       source = await client.query(`SELECT COALESCE(SUM(qty_accepted),0) AS qty FROM stitcher_allocations
         WHERE po_number=$1 AND LOWER(BTRIM(component))=$2 AND stitcher_code=$3

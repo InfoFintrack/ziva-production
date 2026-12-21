@@ -10,7 +10,7 @@ import PoweredByFintrack from '../components/PoweredByFintrack';
 const TODAY = new Date().toISOString().split('T')[0];
 const isStitchingWorker = (worker) =>
   !worker.worker_type || worker.worker_type === 'Stitching';
-const COMPONENTS = ['Shirt','Trouser','Dupatta','Shirt Patching','Trouser Patching','Dupatta Patching'];
+const COMPONENTS = ['Shirt','Trouser','Dupatta','Shirt Patching','Trouser Patching','Dupatta Patching','Trouser Safety'];
 const availableComponentsForPO = (po) =>
   COMPONENTS.filter(component => Number(po?.[`${component.toLowerCase().split(' ')[0]}_qty`] || 0) > 0);
 

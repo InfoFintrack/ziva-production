@@ -2,7 +2,7 @@ const { getPool } = require('./_lib/db');
 const { authenticateToken } = require('./_lib/auth');
 const { requireControls, controlTransaction } = require('./_lib/controls');
 const { ClaimError } = require('./_lib/claimPolicy');
-const FIELDS = ['cutting','shirt','trouser','dupatta','patching','fs_clipping','fs_heming','fs_tussling','fs_pressing','ft_clipping','ft_heming','ft_pressing','ft_patching','fd_heming','fd_tussling','fd_pressing','fd_patching','quality_packing'];
+const FIELDS = ['cutting','shirt','trouser','trouser_safety','dupatta','patching','fs_clipping','fs_heming','fs_tussling','fs_pressing','ft_clipping','ft_heming','ft_pressing','ft_patching','fd_heming','fd_tussling','fd_pressing','fd_patching','quality_packing'];
 const values = body => FIELDS.map(f => {
   const n=Number(body[f] || 0);
   if (!Number.isFinite(n) || n<0) throw new ClaimError('Rates must be nonnegative numbers.');
@@ -65,7 +65,7 @@ export default async function handler(req,res) {
         return {success:true,rate:inserted.rows[0],message:`Version ${version} submitted for fresh Accounts and CEO approval. The approved version remains unchanged.`};
       }
       const v=[...rateValues,body.color_design || null,body.remarks || null,current.id];
-      await client.query(`UPDATE cmt_rates SET ${FIELDS.map((f,i)=>`${f}=$${i+1}`).join(',')},color_design=$19,remarks=$20,status='Pending_Accounts',approved_by_accounts=NULL,accounts_approved_at=NULL,approved_by_ceo=NULL,ceo_approved_at=NULL WHERE id=$21`,v);
+      await client.query(`UPDATE cmt_rates SET ${FIELDS.map((f,i)=>`${f}=$${i+1}`).join(',')},color_design=$${FIELDS.length+1},remarks=$${FIELDS.length+2},status='Pending_Accounts',approved_by_accounts=NULL,accounts_approved_at=NULL,approved_by_ceo=NULL,ceo_approved_at=NULL WHERE id=$${FIELDS.length+3}`,v);
       return {success:true,message:'Draft resubmitted for approval.'};
     });
     return res.json(result);

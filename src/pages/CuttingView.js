@@ -12,7 +12,7 @@ import useClaimAvailability from '../useClaimAvailability';
 // ── CMT Rate form constants ──────────────────────────────────────────────────
 
 const ALL_RATE_KEYS = [
-  'cutting', 'shirt', 'trouser', 'dupatta', 'patching',
+  'cutting', 'shirt', 'trouser', 'trouser_safety', 'dupatta', 'patching',
   'fs_clipping', 'fs_heming', 'fs_tussling', 'fs_pressing',
   'ft_clipping', 'ft_heming', 'ft_pressing', 'ft_patching',
   'fd_heming', 'fd_tussling', 'fd_pressing', 'fd_patching',
@@ -23,7 +23,7 @@ const EMPTY_CMT_FORM = {
   po_number: '',
   color_design: '',
   remarks: '',
-  cutting: '', shirt: '', trouser: '', dupatta: '', patching: '',
+  cutting: '', shirt: '', trouser: '', trouser_safety: '', dupatta: '', patching: '',
   fs_clipping: '', fs_heming: '', fs_tussling: '', fs_pressing: '',
   ft_clipping: '', ft_heming: '', ft_pressing: '', ft_patching: '',
   fd_heming: '', fd_tussling: '', fd_pressing: '', fd_patching: '',
@@ -34,6 +34,7 @@ const SEC_B = [
   { key: 'cutting',  label: 'Cutting' },
   { key: 'shirt',    label: 'Shirt' },
   { key: 'trouser',  label: 'Trouser' },
+  { key: 'trouser_safety', label: 'Safety Trouser' },
   { key: 'dupatta',  label: 'Dupatta' },
   { key: 'patching', label: 'Patching' },
 ];
@@ -73,7 +74,7 @@ const PL_TODAY = new Date().toISOString().split('T')[0];
 const PL_DEPARTMENTS = ['Stitching', 'Cutting', 'Finishing Shirt', 'Finishing Trouser', 'Finishing Dupatta'];
 
 const PL_OPERATION_OPTIONS = {
-  'Stitching':          ['Shirt', 'Trouser', 'Dupatta', 'Shirt Patching', 'Trouser Patching', 'Dupatta Patching'],
+  'Stitching':          ['Shirt', 'Trouser', 'Dupatta', 'Shirt Patching', 'Trouser Patching', 'Dupatta Patching', 'Trouser Safety'],
   'Cutting':            ['Shirt', 'Trouser', 'Dupatta'],
   'Finishing Shirt':    ['Clipping', 'Heming', 'Tussling', 'Pressing'],
   'Finishing Trouser':  ['Clipping', 'Heming', 'Pressing', 'Patching'],
@@ -86,6 +87,7 @@ const PL_DEPT_OP_TO_RATE_FIELD = {
   'Stitching|Dupatta':            'dupatta',
   'Stitching|Shirt Patching': 'patching',
   'Stitching|Trouser Patching': 'patching',
+  'Stitching|Trouser Safety':   'trouser_safety',
   'Stitching|Dupatta Patching':           'patching',
   'Cutting|Shirt':                'cutting',
   'Cutting|Trouser':              'cutting',
@@ -139,6 +141,7 @@ function componentToDeptOp(component) {
     case 'dupatta':  return { dept: 'Stitching', op: 'Dupatta' };
     case 'shirt patching': return { dept: 'Stitching', op: 'Shirt Patching' };
     case 'trouser patching': return { dept: 'Stitching', op: 'Trouser Patching' };
+    case 'trouser safety':   return { dept: 'Stitching', op: 'Trouser Safety' };
     case 'dupatta patching': return { dept: 'Stitching', op: 'Dupatta Patching' };
     default:         return { dept: '', op: '' };
   }
